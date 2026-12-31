@@ -1,0 +1,133 @@
+{
+  "name": "@netunolabs/relay-client",
+  "version": "0.0.0",
+  "description": "Netuno Relay in the browser: presence, shared docs and conversations in real time, with React hooks and a Tiptap extension.",
+  "keywords": [
+    "realtime",
+    "websocket",
+    "react",
+    "react-hooks",
+    "presence",
+    "cursors",
+    "yjs",
+    "tiptap",
+    "collaboration",
+    "multiplayer",
+    "ai-agents"
+  ],
+  "homepage": "https://github.com/netunolabs/relay/tree/main/packages/client#readme",
+  "bugs": "https://github.com/netunolabs/relay/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/netunolabs/relay.git",
+    "directory": "packages/client"
+  },
+  "license": "MIT",
+  "author": "The Relay authors",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./doc": "./src/doc/index.ts",
+    "./react": "./src/react/index.ts",
+    "./react/doc": "./src/react/doc.ts",
+    "./socket": "./src/socket.ts",
+    "./tiptap": "./src/tiptap/index.ts"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./doc": {
+        "types": "./dist/doc/index.d.ts",
+        "default": "./dist/doc/index.js"
+      },
+      "./react": {
+        "types": "./dist/react/index.d.ts",
+        "default": "./dist/react/index.js"
+      },
+      "./react/doc": {
+        "types": "./dist/react/doc.d.ts",
+        "default": "./dist/react/doc.js"
+      },
+      "./socket": {
+        "types": "./dist/socket.d.ts",
+        "default": "./dist/socket.js"
+      },
+      "./tiptap": {
+        "types": "./dist/tiptap/index.d.ts",
+        "default": "./dist/tiptap/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "prepack": "tsdown && node ../../scripts/src/notices.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.typed.json",
+    "test": "vitest run --testTimeout=20000"
+  },
+  "devDependencies": {
+    "@netunolabs/relay-contract": "workspace:*",
+    "@testing-library/react": "16.3.3",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/extension-bubble-menu": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "@tiptap/y-tiptap": "3.3.3",
+    "@types/node": "catalog:",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "fake-indexeddb": "6.2.9",
+    "jsdom": "31.0.1",
+    "lib0": "0.2.121",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsdown": "0.23.12",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "y-protocols": "1.0.7",
+    "yjs": "13.6.33"
+  },
+  "peerDependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/y-tiptap": "^3.3.3",
+    "lib0": "^0.2.99",
+    "react": "^19.2.0",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.33"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/y-tiptap": {
+      "optional": true
+    },
+    "lib0": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "y-protocols": {
+      "optional": true
+    },
+    "yjs": {
+      "optional": true
+    }
+  },
+  "sideEffects": false
+}

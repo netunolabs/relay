@@ -1,0 +1,15 @@
+{
+  "//": "This also checks the `.d.ts` of the packages: with `skipLibCheck`, a type that does not resolve would become `any`.",
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024", "dom", "dom.iterable"],
+    "types": ["node"],
+    "module": "nodenext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["*.ts", "*.tsx"]
+}

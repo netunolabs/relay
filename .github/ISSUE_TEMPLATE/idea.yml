@@ -1,0 +1,21 @@
+name: Idea
+description: Something that the relay should do, or do in another way
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you building, and what is in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today without it?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to write or run?
+      description: A few lines of the code, the config or the command that you have in mind

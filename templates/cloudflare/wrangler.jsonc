@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "realtime",
+  // The Worker comes compiled in the package: to update it, raise its version in package.json.
+  "main": "node_modules/@netunolabs/relay/dist/worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": [
+    "global_fetch_strictly_public",
+    "nodejs_compat_do_not_populate_process_env",
+    "webcrypto_ed25519_spec_verify"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": true,
+  "send_metrics": false,
+  // The ticket travels in a header, and the log of each request would keep it.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1
+    },
+    "traces": { "enabled": false },
+    "issues": { "enabled": false }
+  },
+  // `wrangler dev` hides from the Worker any secret of .dev.vars that is not in this list.
+  "secrets": { "required": ["TICKET_PUBLIC_KEYS", "INTERNAL_SECRET"] },
+  "version_metadata": { "binding": "CF_VERSION" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "ARCHIVE", "class_name": "Archive" },
+      { "name": "PEOPLE", "class_name": "Person" }
+    ]
+  },
+  "exports": {
+    "Room": { "type": "durable-object", "storage": "sqlite" },
+    "Archive": { "type": "durable-object", "storage": "sqlite" },
+    "Person": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "http://localhost:5173"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "@netunolabs/relay",
+  "version": "0.0.0",
+  "description": "Netuno Relay: realtime rooms on your computer and on your own Cloudflare account. The `relay` command and the compiled Worker.",
+  "keywords": [
+    "realtime",
+    "websocket",
+    "cloudflare",
+    "cloudflare-workers",
+    "durable-objects",
+    "presence",
+    "collaboration",
+    "multiplayer",
+    "yjs",
+    "ai-agents",
+    "cli"
+  ],
+  "homepage": "https://github.com/netunolabs/relay/tree/main/packages/cli#readme",
+  "bugs": "https://github.com/netunolabs/relay/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/netunolabs/relay.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "author": "The Relay authors",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "bin": {
+    "relay": "./src/bin.ts"
+  },
+  "exports": {
+    "./config": "./src/config.ts",
+    "./worker": "./src/worker.ts",
+    "./wrangler": "./src/wrangler.ts"
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "bin": {
+      "relay": "./dist/bin.js"
+    },
+    "exports": {
+      "./config": {
+        "types": "./dist/config.d.ts",
+        "default": "./dist/config.js"
+      },
+      "./worker": {
+        "types": "./dist/worker.d.ts",
+        "default": "./dist/worker.js"
+      },
+      "./wrangler": {
+        "types": "./dist/wrangler.d.ts",
+        "default": "./dist/wrangler.js"
+      }
+    }
+  },
+  "scripts": {
+    "prepack": "pnpm --filter @netunolabs/relay-inspect build && tsdown && node ../../scripts/src/notices.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --testTimeout=20000"
+  },
+  "dependencies": {
+    "miniflare": "5.20261217.1"
+  },
+  "devDependencies": {
+    "@netunolabs/relay-client": "workspace:*",
+    "@netunolabs/relay-contract": "workspace:*",
+    "@netunolabs/relay-server": "workspace:*",
+    "@netunolabs/relay-worker": "workspace:*",
+    "@types/node": "catalog:",
+    "esbuild": "0.28.2",
+    "tsdown": "0.23.12",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "wrangler": "4.176.2",
+    "yjs": "13.6.33"
+  },
+  "sideEffects": [
+    "./dist/bin.js",
+    "./dist/reader-child.js"
+  ]
+}

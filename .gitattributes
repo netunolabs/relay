@@ -1,0 +1,7 @@
+# The tests compare files character by character: a checkout on Windows must not change the line endings.
+* text=auto eol=lf
+*.webp binary
+
+pnpm-lock.yaml linguist-generated
+scripts/names.json linguist-generated
+THIRD_PARTY_NOTICES.md linguist-generated

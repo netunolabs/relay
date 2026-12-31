@@ -1,0 +1,9 @@
+{
+  "//": "What an app imports from here, with the options of an app: ES2023 and no Node types.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"],
+    "types": []
+  },
+  "include": ["src"]
+}

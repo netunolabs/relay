@@ -1,0 +1,33 @@
+{
+  "name": "relay-example-react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "relay start --exec vite",
+    "build": "tsc && vite build"
+  },
+  "dependencies": {
+    "@netunolabs/relay-client": "0.0.0",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "@tiptap/y-tiptap": "3.3.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "y-protocols": "1.0.7",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "@netunolabs/relay": "0.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.6"
+  }
+}

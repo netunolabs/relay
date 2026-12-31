@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+dist/
+*.tsbuildinfo
+# `prepack` writes one in each package. The one at the root goes into git
+/packages/*/THIRD_PARTY_NOTICES.md
+
+# Keys and secrets: only the examples go into git
+.env
+.env.*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+.relay/
+
+# The state of `wrangler dev`
+.wrangler/
+.dev/
+
+# Terraform
+.terraform/
+*.tfstate*
+tfplan
+*.tfplan
+
+# The report that vitest writes when an agent runs it
+.vitest/
+
+.claude/settings.local.json
+.DS_Store

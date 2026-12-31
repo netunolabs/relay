@@ -1,0 +1,12 @@
+{
+  "name": "relay-outside-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netunolabs/relay": "0.0.0",
+    "@netunolabs/relay-client": "0.0.0",
+    "@netunolabs/relay-server": "0.0.0",
+    "yjs": "13.6.33"
+  }
+}

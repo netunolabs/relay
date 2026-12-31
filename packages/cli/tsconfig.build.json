@@ -1,0 +1,15 @@
+{
+  "//": "The package's `.d.ts` files. Without `paths`, the neighbor packages would count as dependencies, and their types would be left out.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "stripInternal": true,
+    "paths": {
+      "@netunolabs/relay-contract": ["../contract/src/index.ts"],
+      "@netunolabs/relay-contract/*": ["../contract/src/*.ts"],
+      "@netunolabs/relay-server": ["../server/src/index.ts"],
+      "@netunolabs/relay-server/*": ["../server/src/*.ts"],
+      "@netunolabs/relay-worker/*": ["../worker/src/*.ts"]
+    }
+  },
+  "include": ["src"]
+}

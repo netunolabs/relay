@@ -1,0 +1,32 @@
+packages:
+  - packages/*
+  - e2e
+  - scripts
+
+catalog:
+  "@types/node": 26.6.11
+  jose: 6.3.1
+  typescript: 7.0.2
+  vitest: 5.1.2
+
+saveExact: true
+
+# Quarantine: no version less than 24 h old.
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+
+verifyDepsBeforeRun: false
+
+# The `ws` of miniflare, up to 8.23.1. The local relay never opens a WebSocket through it.
+audit:
+  ignore:
+    - GHSA-25qv-j4h4-x525
+    - GHSA-8862-65x6-997w
+    - GHSA-rx28-c24h-x234
+    - GHSA-w7p6-25gg-jppr
+
+# pnpm blocks install scripts. Both would download the platform binary, which already comes
+# as an optional package.
+allowBuilds:
+  esbuild: false
+  workerd: false

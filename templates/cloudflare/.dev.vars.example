@@ -1,0 +1,3 @@
+# Both values are the ones that `npx @netunolabs/relay keys` prints.
+TICKET_PUBLIC_KEYS=
+INTERNAL_SECRET=

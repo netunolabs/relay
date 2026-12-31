@@ -1,0 +1,12 @@
+{
+  "//": "The `.d.ts` files of the package. Without `paths`, the contract would be a dependency, and its types would not come along.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "stripInternal": true,
+    "paths": {
+      "@netunolabs/relay-contract": ["../contract/src/index.ts"],
+      "@netunolabs/relay-contract/*": ["../contract/src/*.ts"]
+    }
+  },
+  "include": ["src"]
+}

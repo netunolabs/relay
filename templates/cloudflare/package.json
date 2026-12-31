@@ -1,0 +1,23 @@
+{
+  "name": "relay",
+  "private": true,
+  "dependencies": {
+    "@netunolabs/relay": "0.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.2"
+  },
+  "cloudflare": {
+    "bindings": {
+      "TICKET_PUBLIC_KEYS": {
+        "description": "The key that checks who enters a room. On your computer, run `npx @netunolabs/relay keys` and paste the value of `TICKET_PUBLIC_KEYS` here, from `{` to `}`. This is the public half: only you keep the other one."
+      },
+      "INTERNAL_SECRET": {
+        "description": "The secret that your app's server uses to talk to the relay. Paste the value of `INTERNAL_SECRET`, printed by the same `npx @netunolabs/relay keys`."
+      },
+      "ALLOWED_ORIGINS": {
+        "description": "The URLs of your apps, separated by commas and without a slash at the end, like `https://app.acme.com`. A page from any other URL cannot enter."
+      }
+    }
+  }
+}

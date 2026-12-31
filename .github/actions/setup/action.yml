@@ -1,0 +1,22 @@
+name: setup
+description: Node, pnpm, just and the dependencies of the workspace
+
+inputs:
+  cache:
+    description: "`false` where the job builds what goes to npm, or can write to the repository"
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+        package-manager-cache: false
+    - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+      with:
+        just-version: 1.50.0
+    - run: just install
+      shell: bash

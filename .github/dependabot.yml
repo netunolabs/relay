@@ -1,0 +1,52 @@
+version: 2
+updates:
+  # The workspace. A new version of what ships inside a package also needs a changeset.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
+    groups:
+      production:
+        dependency-type: production
+      development:
+        dependency-type: development
+
+  # A release brings its relay packages along. `templates/cloudflare` is not here: its wrangler
+  # is the one that the Worker is tested with.
+  - package-ecosystem: npm
+    directory: /examples/react
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "@netunolabs/*"
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      example:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: terraform
+    directory: /terraform
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope

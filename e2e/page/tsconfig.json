@@ -1,0 +1,5 @@
+{
+  "//": "On its own: the presence and event types that this page declares apply to everything that compiles with it.",
+  "extends": "../tsconfig.json",
+  "include": ["."]
+}

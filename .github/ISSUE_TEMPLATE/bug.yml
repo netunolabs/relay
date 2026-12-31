@@ -1,0 +1,60 @@
+name: Bug
+description: Something does not do what the docs say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Take out names, URLs and keys that are not yours to share. For a security problem, [report it in private](https://github.com/netunolabs/relay/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How do we see it too?
+      description: The shortest steps, or a link to a small repository. The React example in `examples/react` is a good place to start.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - On my computer, with `relay start`
+        - Live, on Cloudflare
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: In which mode?
+      options:
+        - embedded (the default)
+        - none
+        - api
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: What `npx @netunolabs/relay --version` prints
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: around
+    attributes:
+      label: Around it
+      description: Node, browser, React and Tiptap, the ones that matter here
+      placeholder: Node 26.13, Chrome 143, React 19.2
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or logs
+      render: text

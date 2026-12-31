@@ -1,0 +1,23 @@
+{
+  "name": "@netunolabs/relay-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/repo/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@netunolabs/relay": "workspace:*",
+    "@netunolabs/relay-client": "workspace:*",
+    "@netunolabs/relay-contract": "workspace:*",
+    "@netunolabs/relay-server": "workspace:*"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@types/node": "catalog:",
+    "esbuild": "0.28.2",
+    "publint": "0.3.25",
+    "typescript": "catalog:"
+  }
+}

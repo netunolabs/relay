@@ -1,0 +1,158 @@
+# On every push to main: publishes the version of this commit, if it is not out yet. `just release`
+# opens the pull request that raises it. See RELEASING.md.
+
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Do everything, except the tag, the GitHub Release and npm
+        type: boolean
+        default: true
+
+permissions: {}
+
+# In the order of the commits: the default would drop a release that waits behind a newer push.
+concurrency:
+  group: release
+  queue: max
+
+env:
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  state:
+    name: state
+    if: github.ref == 'refs/heads/main' || inputs.dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.state.outputs.version }}
+      notes: ${{ steps.state.outputs.notes }}
+    steps:
+      # With the tags, which say what is already out.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: "false"
+      - id: state
+        run: |
+          just release-state >"$RUNNER_TEMP/state"
+          tee -a "$GITHUB_OUTPUT" <"$RUNNER_TEMP/state"
+
+  # No checkout: nothing of the project runs next to a token that can write.
+  release:
+    name: release
+    needs: [ci, state]
+    if: needs.state.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.state.outputs.version }}
+          NOTES: ${{ needs.state.outputs.notes }}
+        run: |
+          printf '%s\n' "$NOTES" >notes.md
+          ls dist/*-"$VERSION".tgz && cat notes.md
+          if [[ "$DRY_RUN" == true ]]; then
+            echo "A dry run: v$VERSION gets no tag and no GitHub Release."
+          elif gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION already has a GitHub Release."
+          else
+            gh release create "v$VERSION" dist/*-"$VERSION".tgz --target "$GITHUB_SHA" \
+              --title "v$VERSION" --notes-file notes.md
+          fi
+
+  # The only job that npm trusts. No checkout, and no code of the project next to its token.
+  npm:
+    name: npm
+    needs: [state, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@netunolabs/relay/v/${{ needs.state.outputs.version }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: dist
+      - env:
+          VERSION: ${{ needs.state.outputs.version }}
+        run: |
+          flags=(--access public)
+          if [[ "$VERSION" == *-* ]]; then flags+=(--tag next); fi
+          if [[ "$DRY_RUN" == true ]]; then flags+=(--dry-run); fi
+          for name in relay-server relay-client relay; do
+            page=$RUNNER_TEMP/$name.json
+            status=$(curl -sS --retry 3 -o "$page" -w '%{http_code}' \
+              "https://registry.npmjs.org/@netunolabs%2f$name")
+            if [[ "$status" == 404 && "$DRY_RUN" != true ]]; then
+              echo "::error::@netunolabs/$name is not on npm yet. A maintainer publishes it once by hand: see RELEASING.md."
+              exit 1
+            elif [[ "$status" != 200 && "$status" != 404 ]]; then
+              echo "::error::npm answered $status about @netunolabs/$name."
+              exit 1
+            elif jq -e --arg version "$VERSION" '.versions // {} | has($version)' "$page" >/dev/null; then
+              echo "@netunolabs/$name $VERSION is already on npm."
+            else
+              npm publish "./dist/netunolabs-$name-$VERSION.tgz" "${flags[@]}"
+            fi
+          done
+
+  # What a new user gets, in an empty folder. npm takes some minutes to show a version.
+  installed:
+    name: installed
+    needs: [state, npm]
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry-run) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.19.0
+          package-manager-cache: false
+      - env:
+          VERSION: ${{ needs.state.outputs.version }}
+        run: |
+          cd "$(mktemp -d)" && npm init -y >/dev/null
+          for _ in {1..30}; do
+            if npm install --prefer-online "@netunolabs/relay@$VERSION" \
+              "@netunolabs/relay-client@$VERSION" "@netunolabs/relay-server@$VERSION"; then
+              test "$(npx @netunolabs/relay --version)" = "$VERSION"
+              node --input-type=module -e '
+                await import("@netunolabs/relay-client")
+                await import("@netunolabs/relay-server")'
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::npm does not show $VERSION after 15 minutes"
+          exit 1

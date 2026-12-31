@@ -1,0 +1,60 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "realtime",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": [
+    "global_fetch_strictly_public",
+    // Without this, the secrets would show up in the `process.env` of any dependency.
+    "nodejs_compat_do_not_populate_process_env",
+    "webcrypto_ed25519_spec_verify"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "upload_source_maps": true,
+  "send_metrics": false,
+  // The ticket travels in Sec-WebSocket-Protocol: invocation logs, traces and issues keep the
+  // headers.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1
+    },
+    "traces": { "enabled": false },
+    "issues": { "enabled": false }
+  },
+  "secrets": { "required": ["TICKET_PUBLIC_KEYS"] },
+  "version_metadata": { "binding": "CF_VERSION" },
+  "analytics_engine_datasets": [
+    { "binding": "METRICS", "dataset": "realtime" }
+  ],
+  "ratelimits": [
+    {
+      "name": "ADMISSIONS",
+      "namespace_id": "1001",
+      "simple": { "limit": 30, "period": 10 }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOM", "class_name": "Room" },
+      { "name": "ARCHIVE", "class_name": "Archive" },
+      { "name": "PEOPLE", "class_name": "Person" }
+    ]
+  },
+  // A Worker once deployed with `exports` cannot go back to `migrations`.
+  "exports": {
+    "Room": { "type": "durable-object", "storage": "sqlite" },
+    "Archive": { "type": "durable-object", "storage": "sqlite" },
+    "Person": { "type": "durable-object", "storage": "sqlite" }
+  },
+  // `wrangler dev` ignores, without a warning, an `--env-file` variable that is not in this list,
+  // and a secret that is not in `required`.
+  "vars": {
+    "PUBLIC_URL": "",
+    "UPSTREAM": "embedded"
+  }
+}

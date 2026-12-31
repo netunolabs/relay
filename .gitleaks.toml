@@ -1,0 +1,28 @@
+# Read by `just secrets-scan` and by the `repo / secrets` job. Without `useDefault`, this file
+# replaces the default rules, and the scan finds almost nothing.
+[extend]
+useDefault = true
+
+# The default rules (v8.30.1) do not know the prefixes of Cloudflare:
+# https://developers.cloudflare.com/fundamentals/api/get-started/token-formats/
+[[rules]]
+id = "cloudflare-prefixed-token"
+description = "Cloudflare API key or token"
+regex = '''\bcf(?:k|ut|at|oat)_[A-Za-z0-9_-]{40,}'''
+keywords = ["cfk_", "cfut_", "cfat_", "cfoat_"]
+
+# Whoever has it enters any room. `relay keys` writes it to `.relay/`, which git ignores.
+[[rules]]
+id = "relay-ticket-key"
+description = "Private key of the tickets (an Ed25519 JWK with `d`)"
+regex = '''\bd\\?["']?\s*:\s*\\?["']([A-Za-z0-9_-]{43})\\?["']'''
+keywords = ["ed25519"]
+
+# The example nonce of RFC 6455, in the handshake of a test.
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^packages/cli/tests/inspect/desk\.test\.ts$''']
+regexTarget = "secret"
+regexes = ['''^dGhlIHNhbXBsZSBub25jZQ==$''']

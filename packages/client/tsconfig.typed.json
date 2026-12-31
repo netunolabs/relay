@@ -1,0 +1,5 @@
+{
+  "//": "The app that declares its own presence and event types.",
+  "extends": "./tsconfig.app.json",
+  "include": ["src", "app"]
+}
