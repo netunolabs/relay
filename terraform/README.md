@@ -33,7 +33,7 @@ data "cloudflare_zone" "acme" {
 }
 
 module "relay" {
-  source = "github.com/netunolabs/relay//terraform?ref=v0.0.0"
+  source = "github.com/netunolabs/relay//terraform?ref=v0.1.0"
 
   account_id = var.cloudflare_account_id
   worker     = "acme-relay"

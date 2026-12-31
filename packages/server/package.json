@@ -1,6 +1,6 @@
 {
   "name": "@netunolabs/relay-server",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Netuno Relay on your server: tickets, kicks, history in your own Postgres and agents that answer in the room.",
   "keywords": [
     "realtime",

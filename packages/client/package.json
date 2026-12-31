@@ -1,6 +1,6 @@
 {
   "name": "@netunolabs/relay-client",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Netuno Relay in the browser: presence, shared docs and conversations in real time, with React hooks and a Tiptap extension.",
   "keywords": [
     "realtime",
