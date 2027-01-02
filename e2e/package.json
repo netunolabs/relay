@@ -23,7 +23,7 @@
     "@tiptap/y-tiptap": "3.3.3",
     "@types/node": "catalog:",
     "@types/pg": "8.23.1",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
     "playwright": "1.66.1",
