@@ -60,7 +60,7 @@ test("a stack trace of the live relay points at the source of the Worker", {
   const dist = join(root, "dist")
   await buildInto(dist)
   const { sources, sourcesContent } = mapIn(dist)
-  expect(sources.filter((path) => resolve(path) === path)).toEqual([])
+  expect(sources.filter((path) => path && resolve(path) === path)).toEqual([])
   expect(sourcesContent).toBeUndefined()
 
   // The real wrangler bundles the file again, and uploads the map that it makes.
