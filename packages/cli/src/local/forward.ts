@@ -14,8 +14,7 @@ export const CUT = "cut"
 
 /** How a forwarded request ended: the answer that came, or why none did. */
 export type Forwarded =
-  | { status: number; type: string; failure?: undefined }
-  | { failure: string }
+  { status: number; type: string; failure?: undefined } | { failure: string }
 
 // They apply to a single connection, and each side has its own.
 const HOP = new Set(["connection", "keep-alive", "proxy-connection"])

@@ -113,8 +113,7 @@ async function readUpTo(
 }
 
 export type Call =
-  | { id: string; body: string; refused?: undefined }
-  | { refused: CallRefusal }
+  { id: string; body: string; refused?: undefined } | { refused: CallRefusal }
 
 /** The signature covers the hash of the body: an unsigned call is refused before its body is read. */
 export async function readCall(

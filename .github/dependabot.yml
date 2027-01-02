@@ -9,6 +9,14 @@ updates:
       prefix: fix
       prefix-development: chore
       include: scope
+    # The wrangler here is the oldest that `relay deploy` accepts: a newer one makes everyone
+    # update. A security fix still comes.
+    ignore:
+      - dependency-name: wrangler
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
     groups:
       production:
         dependency-type: production

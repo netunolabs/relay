@@ -15,8 +15,7 @@ export type Result =
   | { error: string }
 
 export type Answer =
-  | { results: Result[]; error?: undefined }
-  | { error: string }
+  { results: Result[]; error?: undefined } | { error: string }
 
 /** It went over the time limit, and the read was cut. */
 export class TooSlow extends Error {}
