@@ -24,13 +24,17 @@ updates:
         dependency-type: development
 
   # A release brings its relay packages along. `templates/cloudflare` is not here: its wrangler
-  # is the one that the Worker is tested with.
+  # is the one that the Worker is tested with. Dependabot also reads the catalog of the root
+  # from here, and fails on it: the first entry updates those.
   - package-ecosystem: npm
     directory: /examples/react
     schedule:
       interval: weekly
     ignore:
       - dependency-name: "@netunolabs/*"
+      - dependency-name: "@types/node"
+      - dependency-name: jose
+      - dependency-name: vitest
     commit-message:
       prefix: chore
       include: scope
