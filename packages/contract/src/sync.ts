@@ -35,8 +35,7 @@ export interface Gone {
 
 /** Always with status 200. Any other status means the API is down, and the room keeps trying. */
 export type SyncAnswer =
-  | { outcome: "stored" | "gap" | "diverged"; last: number }
-  | Gone
+  { outcome: "stored" | "gap" | "diverged"; last: number } | Gone
 
 /** The state of the doc up to the entry `upto`, in a single Yjs update. */
 export interface Snapshot {

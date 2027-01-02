@@ -75,7 +75,7 @@
     "@netunolabs/relay-worker": "workspace:*",
     "@types/node": "catalog:",
     "esbuild": "0.28.2",
-    "tsdown": "0.23.12",
+    "tsdown": "0.23.13",
     "typescript": "catalog:",
     "vitest": "catalog:",
     "wrangler": "4.176.2",

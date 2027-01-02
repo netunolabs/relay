@@ -9,9 +9,7 @@ const SETTLE_MS = 20
 
 /** What happens to the connections of a target while the rule holds. */
 export type Effect =
-  | { is: "cut" }
-  | { is: "freeze" }
-  | { is: "slow"; delay: Delay }
+  { is: "cut" } | { is: "freeze" } | { is: "slow"; delay: Delay }
 
 interface Rule {
   target: LineTarget

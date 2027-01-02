@@ -6,9 +6,7 @@ import {
 import { isWorkersDev, type RelayConfig } from "./config.ts"
 
 export type SecretName =
-  | "TICKET_PUBLIC_KEYS"
-  | "INTERNAL_SECRET"
-  | "CALLBACK_SECRET"
+  "TICKET_PUBLIC_KEYS" | "INTERNAL_SECRET" | "CALLBACK_SECRET"
 
 /**
  * The fields that the generator changes, and the ones that `relay start` also builds. The rest

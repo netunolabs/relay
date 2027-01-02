@@ -26,15 +26,8 @@ export type ConversationOnlyFrame =
 
 /** What belongs to a single block. */
 export type BlockFrame =
-  | ConversationOnlyFrame
-  | DocFrame
-  | SumFrame
-  | RefusedFrame
+  ConversationOnlyFrame | DocFrame | SumFrame | RefusedFrame
 
 /** Everything the room sends in JSON. */
 export type Frame =
-  | InitFrame
-  | PeopleFrame
-  | HeardFrame
-  | ShutFrame
-  | BlockFrame
+  InitFrame | PeopleFrame | HeardFrame | ShutFrame | BlockFrame
