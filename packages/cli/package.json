@@ -1,6 +1,6 @@
 {
   "name": "@netunolabs/relay",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Netuno Relay: realtime rooms on your computer and on your own Cloudflare account. The `relay` command and the compiled Worker.",
   "keywords": [
     "realtime",
